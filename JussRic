@@ -1,0 +1,664 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeanMachine Register</title>
+  <style>
+  
+    :root {
+      --logo-size: clamp(60px, 12vw, 200px);
+      --coffee-brown: #5A3A2C;
+      --coffee: #6d4635;
+      --cream-latte: #c5b7a7;
+      --mocha-tan: #b38967;
+      --caramel: #D7A77B;
+      --espresso-black: #2E1B12;
+      --espresso: #44281b;
+      --foam-white: #F9F5F1;
+      --amber: #c7865a;
+    }
+    
+    body {
+      font-family: Comic-Sans-MS, Comic-Sans, cursive;
+      background:
+        radial-gradient(circle at center, rgba(58, 42, 30, 0.40), rgba(28, 18, 10, 0.40)),
+        url('beanmachine_logo2.png') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--foam-white);
+    }
+    
+    .header-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      padding: 2em;
+      gap: clamp(0.5em, 5vw, 4em);
+      margin-bottom: clamp(1em, calc(var(--logo-size) * 1.2), 2em);
+    }
+
+    .corner-logo {
+      height: var(--logo-size);
+      width: auto;
+      flex-shrink: 2; 
+      max-width: 18vw;
+      opacity: 0.85;
+      transition: all 0.3s ease;
+    }
+
+    .corner-logo.left {
+      left: clamp(10px, 3vw, 30px);
+    }
+
+    .corner-logo.right {
+      right: clamp(10px, 3vw, 30px);
+    }
+
+    h1 {
+      font-size: clamp(1.2em, 4vw, 2.5em);
+      margin: 0;
+      padding: 0.3em 1em;
+      border-radius: 18px;
+      background: linear-gradient(40deg,
+        var(--coffee-brown) 0%,
+        var(--mocha-tan) 100%);
+      border: 4px solid var(--espresso-black);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      color: var(--foam-white);
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+
+      display: inline-flex;           
+      align-items: center;       
+      justify-content: center;   
+
+      width: fit-content;
+      min-width: 0;
+      line-height: 1.0;     
+      word-break: break-word;  
+      flex: 1 1 auto;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .category {
+      margin-bottom: 125px;
+      margin-left: clamp(2px, 5vw, 200px);
+      margin-right: clamp(2px, 5vw, 200px);
+      padding: 0 22px;
+    }
+
+    .category h2 {
+      font-weight: bold;
+      color: var(--foam-white);
+      background: linear-gradient(210deg,
+        var(--mocha-tan) 0%,
+        var(--coffee-brown) 35%,
+        var(--espresso) 70%,
+        var(--espresso-black) 100%);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      border: 4px solid var(--espresso-black);
+      border-radius: 10px;
+      padding-bottom: 6px;
+      padding-top: 6px;
+      text-align: center;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .buttons {
+      display: grid;
+      flex-wrap: wrap;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      justify-content: center;
+      gap: 16px;
+      margin-top: auto;
+    }
+
+    .buttons.few-items {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      flex: 1 1 clamp(160px, 25%, 240px);
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .few-items button {
+      flex: 1 1 clamp(160px, 25%, 240px);
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    button.item-button,
+    button#clearBtn {
+      color: var(--foam-white);
+      background: linear-gradient(125deg,
+        var(--mocha-tan) 0%,
+        var(--coffee) 40%,
+        var(--amber) 75%,
+        var(--espresso) 100%);
+      border: 3px solid var(--espresso-black);
+      border-radius: 14px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: -webkit-box;
+      display: box;
+      -webkit-box-orient: vertical;
+      box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      max-height: 3.6em;
+      max-width: 35em;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    button.item-button:hover,
+    button#clearBtn:hover {
+      background: linear-gradient(125deg,
+        var(--caramel) 0%,
+        var(--mocha-tan) 78%,
+        var(--amber) 100%);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+      transform: scale(1.05);
+    }
+
+    .tracker {
+      display: flex;
+      background-color: var(--coffee-brown);
+      padding: clamp(1em, 4vw, 2em);
+      margin: clamp(1em, 4vw, 2em) auto;
+      width: min(80%, 500px);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      border: 3px solid var(--espresso-black);
+      border-radius: 1.5em;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.5em, 2vw, 0.8em);
+      text-align: center;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .tracker h2 {
+      color: var(--foam-white);
+      box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.8);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      padding: 0.4em;
+      margin-bottom: 0.5em;
+      border-radius: 12px;
+      background-color: var(--espresso);
+      border: 2.5px solid var(--espresso-black);
+    }
+
+    .tracker label {
+      font-weight: bold;
+      padding: 0.3em;
+      margin-top: 0.2em;
+      color: var(--foam-white);
+    }
+
+    .tracker input,
+    .tracker textarea {
+      width: 100%;
+      max-width: 400px;
+      padding: clamp(0.5em, 1.5vw, 1em);
+      border-radius: 14px;
+      border: 2.5px solid var(--espresso-black);
+      background-color: var(--coffee);
+      color: var(--foam-white);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      text-align: center;
+      box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    #orderSummary {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.5em;
+      background-color: var(--coffee-brown);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #copyOutput {
+      resize: none;
+      width: 100%;
+      max-width: 400px;
+      height: clamp(100px, 20vh, 160px);
+      text-align: left;
+      padding: 0.5em;
+    }
+
+    .total {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: bold;
+      margin-top: 0.5em;
+      color: var(--foam-white);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(30, 26, 20, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-content {
+      color: var(--foam-white);
+      background-color: var(--coffee-brown);
+      border: 3px solid var(--espresso-black);
+      padding: 2em;
+      border-radius: 16px;
+      box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      width: 90%;
+      height: fit-content;
+      max-width: 400px;
+      cursor: default;
+      align-items: center;
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+      align-items: center;
+      overflow: hidden;
+      font-size: 1.5em;
+      border-radius: 14px;
+      background-color: var(--espresso);
+      box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.8);
+      width: 60%;
+      max-width: 300px;
+      margin: 0 auto;
+      text-align: center;
+      padding-bottom: 2px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      border: 2.5px solid var(--espresso-black);
+    }
+
+    .input-wrapper {
+      display: flex;
+      flex-direction: column;
+      margin: 0 auto;
+      border-radius: 12px;
+      width: 45%;
+      background-color: rgba(90, 58, 44, 0.25); /* soft brown */
+      backdrop-filter: blur(6px); /* optional: remove if not wanted */
+      align-items: center;
+    }
+
+    input[type="number"] {
+      -webkit-appearance: none; /* Chrome, Safari */
+      -moz-appearance: textfield; /* Firefox */
+      appearance: none; /* Standard */
+    }
+
+    /* Optional: removes leftover spinners in some older WebKit browsers */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .modal-content input[type="number"] {
+      width: 80px;
+      padding: 6px;
+      font-size: 1.2em;
+      text-align: center;
+      margin: 1em 0;
+      border-radius: 8px;
+      border: 2.5px solid var(--espresso-black);
+      background-color: var(--coffee);
+      color: var(--foam-white);
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+      box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 1em;
+    }
+
+    .modal-buttons button {
+      color: var(--foam-white);
+      background: linear-gradient(125deg,
+        var(--mocha-tan) 0%,
+        var(--coffee) 40%,
+        var(--amber) 75%,
+        var(--espresso) 100%);
+      border: 2.5px solid var(--espresso-black);
+      border-radius: 14px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.8);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: -webkit-box;
+      display: box;
+      -webkit-box-orient: vertical;
+      box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: normal;
+      max-height: 3.6em;
+      max-width: 35em;
+      transition: all 0.2s ease;
+      text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-buttons button:hover {
+      background: linear-gradient(125deg,
+        var(--caramel) 0%,
+        var(--mocha-tan) 78%,
+        var(--amber) 100%);
+      transform: scale(1.05);
+      box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+  @media (max-width: 900px) {
+  .category {
+    margin-left: 1px;
+    margin-right: 1px;
+  }
+  .buttons {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* ⬅ wider buttons */
+    gap: 10px;
+  }
+  button.item-button,
+  button#clearBtn {
+    padding: 10px;
+    font-size: 14px; /* ⬅ smaller font for fit */
+    line-height: 1.2;
+    min-height: 50px; /* ⬅ consistent size for 2 lines */
+  }
+  .modal-overlay {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+}
+  </style>
+</head>
+<body>
+
+
+<div class="header-container">
+  <img src="beanmachine.png" class="corner-logo left" alt="Left Logo">
+  <h1>Bean Machine Register</h1>
+  <img src="beanmachine.png" class="corner-logo right" alt="Right Logo">
+</div>
+
+<div id="categories">
+
+  <!-- Category 1 -->
+  <div class="category">
+    <h2>Drinks</h2>
+    <div class="buttons">
+      <button class="item-button" data-name="Coffee" data-price="30" title="Coffee - 30$" fdprocessedid="wge0nl">Coffee - 30$</button>
+      <button class="item-button" data-name="Espresso" data-price="30" title="Espresso - 30$" fdprocessedid="hu5pvl">Espresso - 30$</button>
+      <button class="item-button" data-name="Frappuccino" data-price="50" title="Frappuccino - 50$" fdprocessedid="orf8ur">Frappuccino - 50$</button>
+      <button class="item-button" data-name="Latte" data-price="50" title="Latte - 50$" fdprocessedid="85rati">Latte - 50$</button>
+      <button class="item-button" data-name="Hot Chocolate" data-price="50" title="Hot Chocolate - 50$" fdprocessedid="8sm0j">Hot Chocolate - 50$</button>
+      <button class="item-button" data-name="Milkshake" data-price="50" title="Milkshake - 50$" fdprocessedid="cbkcto">Milkshake - 50$</button>
+      <button class="item-button" data-name="Bean Cappuccino" data-price="50" title="Bean Cappuccino - 50$" fdprocessedid="tol9xb">Bean Cappuccino - 50$</button>
+    </div>
+  </div>
+
+  <!-- Category 2 -->
+  <div class="category">
+    <h2>Entrees</h2>
+    <div class="buttons">
+      <button class="item-button" data-name="Chicken BLT Wrap" data-price="100" title="Chicken BLT Wrap - 100$" fdprocessedid="hj3g0h">Chicken BLT Wrap - 100$</button>
+      <button class="item-button" data-name="Chicken Avocado Panini" data-price="100" title="Chicken Avocado Panini - 100$" fdprocessedid="jiym2">Chicken Avocado Panini - 100$</button>
+      <button class="item-button" data-name="Grilled Cheese Tomato" data-price="80" title="Grilled Cheese Tomato - 80$" fdprocessedid="sk7qz8">Grilled Cheese Tomato - 80$</button>
+      <button class="item-button" data-name="Broccoli Cheddar" data-price="80" title="Broccoli Cheddar - 80$" fdprocessedid="nkbeyi">Broccoli Cheddar - 80$</button>
+    </div>
+  </div>
+
+  <!-- Category 3 -->
+  <div class="category">
+    <h2>Desserts</h2>
+    <div class="buttons">
+      <button class="item-button" data-name="Blueberry Muffin" data-price="50" title="Blueberry Muffin - 50$" fdprocessedid="ikrzau">Blueberry Muffin - 50$</button>
+      <button class="item-button" data-name="Chocolate Cupcake" data-price="50" title="Chocolate Cupcake - 50$" fdprocessedid="xynwyi">Chocolate Cupcake - 50$</button>
+      <button class="item-button" data-name="Coffee Cake" data-price="50" title="Coffee Cake - 50$" fdprocessedid="emxxqe">Coffee Cake - 50$</button>
+      <button class="item-button" data-name="Monster Cookie" data-price="50" title="Monster Cookie - 50$" fdprocessedid="1f3acp">Monster Cookie - 50$</button>
+      <button class="item-button" data-name="Red Velvet Cupcake" data-price="50" title="Red Velvet Cupcake - 50$" fdprocessedid="fqlgcb">Red Velvet Cupcake - 50$</button>
+      <button class="item-button" data-name="Cinnamon Buns" data-price="50" title="Cinnamon Buns - 50$" fdprocessedid="gq7o65">Cinnamon Buns - 50$</button>
+    </div>
+  </div>
+
+  <!-- Category 4 -->
+  <div class="category">
+    <h2>Combos</h2>
+    <div class="buttons few-items">
+      <button class="item-button" data-name="Bean Machine Combo" data-price="1500" title="Bean Machine Combo - 1500$" fdprocessedid="1kt7j">Bean Machine Combo - 1500$</button>
+      <button class="item-button" data-name="10 &amp; 10 Combo" data-price="1000" title="10 &amp; 10 Combo - 1000$" fdprocessedid="yjplpo">10 &amp; 10 Combo - 1000$</button>
+    </div>
+  </div>
+  <div class="category">
+    <h2>Extras</h2>
+    <div class="buttons few-items">
+      <button class="item-button" data-name="VIP" data-price="80000" title="VIP - 80,000$" fdprocessedid="jhfduk">VIP - 80,000$</button>
+    </div>
+  </div>
+</div>
+
+<div class="tracker">
+  <h2>Sales Tracker</h2>
+
+  <label>Customer Name:</label>
+  <input type="text" id="customerName" placeholder="Enter customer name" fdprocessedid="svq5kk">
+
+  <label>Employee Name:</label>
+  <input type="text" id="employeeName" placeholder="Enter employee name" fdprocessedid="2ngmup">
+
+  <label>Notes:</label>
+  <input type="text" id="notes" placeholder="Any notes..." fdprocessedid="ls9k6s">
+
+  <div id="orderSummary"></div>
+  <div class="total" id="totalDisplay">Total: $0</div>
+
+  <button id="clearBtn" onclick="copyToClipboard()" fdprocessedid="in1q8">Copy Summary</button>
+  <button id="clearBtn" onclick="clearAll()" fdprocessedid="zmodgg">Clear All</button>
+</div>
+
+<div id="quantityModal" class="modal-overlay">
+  <div class="modal-content">
+    <h3 id="modalItemName">Item Name</h3>
+  
+    <div class="input-wrapper">
+      <input type="number" id="quantityInput" placeholder="Qty">
+    </div>
+    <div class="modal-buttons">
+      <button type="button" onclick="confirmQuantity()">Add</button>
+      <button type="button" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let order = [];
+  let total = 0;
+  let latestCopyText = "";
+  let modalItem = null;
+  let modalPrice = 0;
+
+  function removeItemByName(e, name, price) {
+    e.preventDefault();
+    const index = order.findIndex(item => item.name === name && (item.qty || 1) > 0);
+    if (index !== -1) {
+      const item = order[index];
+      item.qty > 1 ? item.qty-- : order.splice(index, 1);
+      total -= price;
+      updateOrder();
+    }
+  }
+
+  function updateOrder() {
+    const orderSummary = document.getElementById("orderSummary");
+    const totalDisplay = document.getElementById("totalDisplay");
+
+    let summaryHTML = "<ul>";
+    let copyText = "";
+
+    order.forEach((item, index) => {
+      const qty = item.qty || 1;
+      summaryHTML += `<li onclick="removeItem(${index})" style="cursor:pointer;">${item.name} x${qty} - $${item.price * qty}</li>`;
+      copyText += `${item.name} x${qty} - $${item.price * qty}\n`;
+    });
+
+    summaryHTML += "</ul>";
+    copyText += `\nTotal: $${total}`;
+
+    orderSummary.innerHTML = summaryHTML;
+    totalDisplay.textContent = `Total: $${total}`;
+
+    const customer = document.getElementById("customerName").value || "N/A";
+    const employee = document.getElementById("employeeName").value || "N/A";
+    const notes = document.getElementById("notes").value || "None";
+
+    latestCopyText = `Customer: ${customer}\nEmployee: ${employee}\nNotes: ${notes}\n\nItems:\n${copyText}`;
+  }
+
+  function clearAll() {
+    order = [];
+    total = 0;
+    latestCopyText = "";
+    document.getElementById("customerName").value = "";
+    document.getElementById("employeeName").value = "";
+    document.getElementById("notes").value = "";
+    document.getElementById("orderSummary").innerHTML = "";
+    document.getElementById("totalDisplay").textContent = "Total: $0";
+  }
+
+  function copyToClipboard() {
+    if (!latestCopyText) {
+      alert("Nothing to copy yet.");
+      return;
+    }
+    navigator.clipboard.writeText(latestCopyText);
+  }
+
+  function openQuantityModal(name, price) {
+    modalItem = name;
+    modalPrice = price;
+
+    document.getElementById("modalItemName").textContent = name;
+    document.getElementById("quantityInput").value = 1;
+
+    const modal = document.getElementById("quantityModal");
+    modal.classList.add("show");
+    document.getElementById("quantityInput").focus();
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("quantityModal");
+    modal.classList.remove("show");
+  }
+
+  function confirmQuantity() {
+    let qty = parseInt(document.getElementById("quantityInput").value);
+    if (isNaN(qty) || qty <= 0) {
+      alert("Please enter a valid quantity.");
+      return;
+    }
+
+    const existing = order.find(item => item.name === modalItem);
+    if (existing) {
+      existing.qty = (existing.qty || 1) + qty;
+    } else {
+      order.push({ name: modalItem, price: modalPrice, qty });
+    }
+
+    total += modalPrice * qty;
+    updateOrder();
+    closeModal();
+  }
+
+  document.addEventListener("keydown", function (e) {
+    const modal = document.getElementById("quantityModal");
+    if (!modal.classList.contains("show")) return;
+
+    if (e.key === "Escape") {
+      closeModal();
+    }
+    if (e.key === "Enter") {
+      confirmQuantity();
+    }
+  });
+
+  document.querySelectorAll('.item-button').forEach(button => {
+    const name = button.dataset.name;
+    const price = parseFloat(button.dataset.price);
+
+    button.setAttribute('title', button.textContent.trim());
+    button.addEventListener('click', () => openQuantityModal(name, price));
+    button.addEventListener('contextmenu', e => removeItemByName(e, name, price));
+  });
+
+  document.getElementById("quantityModal").addEventListener("click", function (e) {
+    // Only close if the user clicks directly on the overlay (not inside the modal content)
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.buttons').forEach(container => {
+      const buttonCount = container.querySelectorAll('button').length;
+      if (buttonCount <= 2) {
+        container.classList.add('few-items');
+      }
+    });
+  });
+
+  document.getElementById("customerName").addEventListener("input", updateOrder);
+  document.getElementById("employeeName").addEventListener("input", updateOrder);
+  document.getElementById("notes").addEventListener("input", updateOrder);
+</script>
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
+
